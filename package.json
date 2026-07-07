@@ -1,0 +1,15 @@
+{
+  "name": "meetwave",
+  "version": "1.0.0",
+  "description": "MeetWave monorepo - Video conferencing app",
+  "scripts": {
+    "frontend": "cd frontend && npm start",
+    "media-server": "cd backend-node && npm start",
+    "spring": "node scripts/run-spring.js spring-boot:run",
+    "install:all": "cd frontend && npm install && cd ../backend-node && npm install",
+    "dev": "concurrently \"npm run spring\" \"npm run media-server\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

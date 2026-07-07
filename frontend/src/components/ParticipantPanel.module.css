@@ -1,0 +1,272 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--sky-100);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.closeBtn {
+  background: none;
+  color: var(--slate-400);
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.hostActions {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--sky-100);
+}
+
+.primaryAction,
+.secondaryAction,
+.controlBtn,
+.removeBtn,
+.requestBtn {
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 12px;
+}
+
+.primaryAction {
+  flex: 1;
+  background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+  color: white;
+}
+
+.secondaryAction {
+  background: white;
+  border: 1px solid var(--sky-200);
+  color: var(--sky-700);
+}
+
+.section {
+  padding: 12px;
+  border-bottom: 1px solid var(--sky-100);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+.sectionCount {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--sky-50);
+  color: var(--sky-700);
+}
+
+.emptyState {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--sky-50);
+  color: var(--slate-500);
+  font-size: 12px;
+}
+
+.requestList,
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list {
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.requestCard,
+.item {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--sky-100);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.requestCard {
+  padding: 12px;
+}
+
+.requestTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.requestName {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--slate-700);
+}
+
+.requestTime,
+.requestMeta {
+  font-size: 11px;
+  color: var(--slate-500);
+}
+
+.requestMeta {
+  margin-top: 8px;
+}
+
+.requestActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.requestBtn {
+  flex: 1;
+}
+
+.approveBtn {
+  background: linear-gradient(135deg, var(--green-500), #15803d);
+  color: white;
+}
+
+.denyBtn {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: var(--red-500);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 12px;
+  padding: 12px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.info {
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.name {
+  color: var(--slate-700);
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hand {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber-400);
+}
+
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.statusBadge,
+.statusWarning,
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.statusBadge {
+  background: var(--sky-50);
+  color: var(--slate-600);
+}
+
+.statusWarning {
+  background: rgba(251, 191, 36, 0.14);
+  color: #92400e;
+}
+
+.badges {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.badge {
+  background: var(--sky-100);
+  color: var(--sky-700);
+}
+
+.hostBadge {
+  background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+  color: white;
+}
+
+.coHostBadge {
+  background: linear-gradient(135deg, #0f766e, #0ea5a4);
+  color: white;
+}
+
+.controls {
+  grid-column: 2 / span 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.controlBtn {
+  background: var(--sky-50);
+  border: 1px solid var(--sky-100);
+  color: var(--slate-700);
+}
+
+.removeBtn {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: var(--red-500);
+}

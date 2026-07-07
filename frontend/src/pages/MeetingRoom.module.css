@@ -1,0 +1,341 @@
+.room {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.2), transparent 30%),
+    radial-gradient(circle at top right, rgba(34, 197, 94, 0.16), transparent 28%),
+    linear-gradient(160deg, #eff6ff 0%, #dbeafe 34%, #ecfeff 68%, #f8fafc 100%);
+  overflow: hidden;
+}
+
+.room::before,
+.room::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.room::before {
+  top: -120px;
+  left: -80px;
+  background: rgba(56, 189, 248, 0.34);
+}
+
+.room::after {
+  right: -90px;
+  bottom: 80px;
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.topBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 249, 255, 0.82));
+  backdrop-filter: blur(26px);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.34);
+  box-shadow: 0 14px 32px rgba(14, 165, 233, 0.08);
+  z-index: 10;
+}
+
+.topLeft,
+.topRight,
+.logo,
+.meetingMeta,
+.statusStack,
+.participantCount {
+  display: flex;
+  align-items: center;
+}
+
+.topLeft {
+  gap: 20px;
+}
+
+.topRight {
+  gap: 12px;
+}
+
+.logo {
+  gap: 8px;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--sky-700);
+}
+
+.meetingMeta {
+  gap: 12px;
+}
+
+.meetingTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.duration,
+.participantCount,
+.lockBadge,
+.connectionBadge,
+.coHostBadge,
+.recordingBadge,
+.networkBadge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.duration {
+  color: var(--slate-500);
+  background: var(--sky-50);
+  border: 1px solid var(--sky-100);
+}
+
+.statusStack {
+  gap: 8px;
+}
+
+.lockBadge {
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--sky-700);
+}
+
+.coHostBadge {
+  background: rgba(13, 148, 136, 0.12);
+  color: #0f766e;
+}
+
+.recordingBadge {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+.networkBadge {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--slate-600);
+}
+
+.connectionBadge {
+  color: var(--amber-400);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.participantCount {
+  gap: 6px;
+  color: var(--slate-600);
+  background: var(--sky-50);
+  border: 1px solid var(--sky-100);
+}
+
+.liveIndicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green-500);
+}
+
+.infoBtn {
+  background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+  color: white;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.noticeBar {
+  margin: 10px 12px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.noticeInfo {
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--sky-700);
+}
+
+.noticeWarning {
+  background: rgba(251, 191, 36, 0.14);
+  color: #92400e;
+}
+
+.noticeError {
+  background: rgba(239, 68, 68, 0.12);
+  color: #991b1b;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.mainStage {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.screenStage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 12px;
+}
+
+.participantGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.compactGrid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.focusGrid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.focusGrid > :first-child {
+  grid-column: span 2;
+  min-height: 320px;
+}
+
+.sidePanel {
+  width: 360px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 249, 255, 0.94));
+  backdrop-filter: blur(22px);
+  border-left: 1px solid rgba(125, 211, 252, 0.32);
+  box-shadow: -20px 0 40px rgba(14, 165, 233, 0.08);
+  overflow: hidden;
+}
+
+.loadingScreen,
+.errorScreen {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 60%, #f8fafc 100%);
+}
+
+.loadingCard,
+.errorCard {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(186, 230, 253, 0.5);
+  border-radius: var(--radius-xl);
+  padding: 42px 36px;
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+}
+
+.loadingCard h3,
+.errorCard h2 {
+  color: var(--slate-800);
+}
+
+.loadingCard p,
+.errorCard p {
+  color: var(--slate-500);
+  margin-top: 8px;
+}
+
+.loadingSpinner {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border: 3px solid var(--sky-100);
+  border-top-color: var(--sky-500);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.errorGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--red-500);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.leaveBtn {
+  margin-top: 18px;
+  background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .sidePanel {
+    position: absolute;
+    inset: auto 0 78px 0;
+    width: 100%;
+    max-height: min(62vh, 520px);
+    z-index: 20;
+    border-left: none;
+    border-top: 1px solid rgba(125, 211, 252, 0.32);
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .topBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .topLeft,
+  .topRight {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .topRight {
+    gap: 8px;
+  }
+
+  .meetingTitle {
+    display: none;
+  }
+
+  .screenStage,
+  .participantGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .focusGrid > :first-child {
+    grid-column: span 1;
+    min-height: 240px;
+  }
+}

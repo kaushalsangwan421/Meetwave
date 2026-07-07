@@ -1,0 +1,12 @@
+.runlogs/
+
+frontend/node_modules/
+frontend/build/
+frontend/.cache/
+
+backend-node/node_modules/
+
+backend-spring/target/
+
+.idea/
+*.log

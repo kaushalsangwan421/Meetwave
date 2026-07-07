@@ -1,0 +1,15 @@
+.git
+.runlogs
+.idea
+
+frontend/node_modules
+frontend/build
+frontend/.cache
+
+backend-node/node_modules
+
+backend-spring/target
+backend-spring/.idea
+
+**/.DS_Store
+**/Thumbs.db
